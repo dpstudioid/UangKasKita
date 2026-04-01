@@ -167,12 +167,12 @@ function AddUserModal({ onClose }: { onClose: () => void }) {
       const { data: sessionData } = await supabase.auth.getSession();
       const token = sessionData.session?.access_token;
 
-      const res = await fetch(`${(supabase as any).supabaseUrl}/functions/v1/create-user`, {
+     const res = await fetch(`https://bmlcfclxlsqkmoxiihel.supabase.co/functions/v1/create-user`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`,
-          'apikey': (supabase as any).supabaseKey,
+          'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJtbGNmY2x4bHNxa21veGlpaGVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5Nzg3OTYsImV4cCI6MjA5MDU1NDc5Nn0.U1NDkaGeIFJFgSISGoTs-tZ5sSLYGpyW27Eyp-VRPEA',
         },
         body: JSON.stringify({
           nama: nama.trim(),
